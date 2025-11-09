@@ -1,0 +1,36 @@
+25/11/09 (일)
+몰래 사지방 혼자와서 백준할라니께 머리가 잘 안돌아가서 코드만 남기고 도망갈 생각
+
+풀이
+움직인 횟수가 홀수이면 자두는 2에 있고 짝수이면 1에 있다.
+dp[i][j] = max(dp[1][j-1],..,dp[i-1][j-1]) + ???
+
+???가 약간 헷갈림 정확한 수식을 좀 더 고민해볼 생각
+근데 오늘 롤드컵 결승전이라 이건 봐야될 것 같아서 작성한 코드만 남기고 튐
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int T,W;
+    int locInput;
+    int input[1001][3]={0};
+    int dp[1001][31]={0};
+    int ans;
+    scanf("%d %d",&T,&W);
+    
+    for(int i=1;i<=T;i++) {
+        scanf("%d",&locInput);
+        input[i][1]=input[i-1][1];
+        input[i][2]=input[i-1][2];
+        input[i][locInput]++;
+    }
+
+    ans = input[T][1];
+
+    for(int i=1;i<=T;i++){
+        dp[i][1] = input[i][1];
+    }
+    
+    
+}
